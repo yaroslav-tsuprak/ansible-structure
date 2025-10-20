@@ -1,0 +1,4 @@
+greeting: "Hello from role defaults"
+company: "PullDn Co. LTD"
+env: "test"
+my_users: []

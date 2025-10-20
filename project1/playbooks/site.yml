@@ -1,0 +1,61 @@
+---
+- name: First contact with our demo host (simplified version)
+  hosts: demo
+  gather_facts: true
+  become: false
+
+  vars:
+#    greeting: "Hello from playbook"
+    min_memory_mb: 1024
+
+  tasks:
+
+    - name: Test connectivity
+      ansible.builtin.ping:
+
+    - name: Show basic facts
+      ansible.builtin.debug:
+        msg:
+          - "inventory_hostname: {{ inventory_hostname }}"
+          - "ansible_host: {{ ansible_host | default('n/a') }}"
+          - "ansible_user: {{ ansible_user | default('unknown') }}"
+          - "os_family: {{ ansible_facts.os_family }}"
+          - "memtotal_mb: {{ ansible_facts.memtotal_mb }}"
+          - "{{ greeting }}"
+
+    - name: Check if host has enough memory
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} has enough memory: {{ ansible_facts.memtotal_mb }} MB"
+      when: ansible_facts.memtotal_mb >= min_memory_mb
+
+    - name: Warn if memory is too low
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} has only {{ ansible_facts.memtotal_mb }} MB, consider upgrade"
+      when: ansible_facts.memtotal_mb < min_memory_mb
+
+    - name: Show IPv4 addresses
+      ansible.builtin.debug:
+        msg: "IPv4 addresses: {{ ansible_all_ipv4_addresses | join(', ') }}"
+
+    - name: Show default route
+      ansible.builtin.debug:
+        msg: "Default route via {{ ansible_facts.default_ipv4.gateway }} ({{ ansible_facts.default_ipv4.interface }})"
+      when: ansible_facts.default_ipv4 is defined
+
+    - name: Get system date and uptime
+      ansible.builtin.shell: "echo $(date) - uptime: $(uptime -p)"
+      register: sysinfo
+      changed_when: false
+
+    - name: Show command output
+      ansible.builtin.debug:
+        msg: "{{ sysinfo.stdout_lines }}"
+
+    - name: Call our custom module my_ping
+      my_ping:
+        msg: "hello from custom module"
+      register: myping
+
+    - name: Show my_ping result
+      ansible.builtin.debug:
+        var: myping

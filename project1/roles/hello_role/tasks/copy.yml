@@ -1,0 +1,6 @@
+---
+- name: Copy static banner (files/ is static, no Jinja)
+  ansible.builtin.copy:
+    src: banner.txt
+    dest: /home/netvirus/banner.txt
+    mode: '0644'

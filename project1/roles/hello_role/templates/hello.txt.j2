@@ -1,0 +1,18 @@
+Company: {{ company }}
+Environment: {{ env }}
+Host: {{ inventory_hostname }}
+IP: {{ ansible_default_ipv4.address | default('unknown') }}
+
+Greeting: {{ greeting }}
+Special: {{ special | default('n/a') }}
+
+Users:
+{% for u in my_users %}
+- {{ u | upper }}
+{% endfor %}
+
+{% if env == 'prod' %}
+!!! WARNING: PRODUCTION !!!
+{% else %}
+Note: this is {{ env }} environment
+{% endif %}

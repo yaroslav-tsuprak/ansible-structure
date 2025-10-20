@@ -1,0 +1,7 @@
+---
+- name: Use role and compare with plain tasks
+  hosts: demo
+  gather_facts: true
+
+  roles:
+    - role: hello_role

@@ -1,0 +1,3 @@
+
+WELCOME TO OUR SERVER
+(This file comes from role's files/, no templating here)

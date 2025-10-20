@@ -1,0 +1,31 @@
+all:
+  vars:
+    ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
+  children:
+    web:
+      hosts:
+        web-01:
+          ansible_host: 10.10.10.11
+          ansible_user: ubuntu
+        web-02:
+          ansible_host: 10.10.10.12
+          ansible_user: ubuntu
+        demo:
+          ansible_host: 192.168.1.253
+          ansible_user: netvirus
+          greeting: "Hello from inventory"
+      vars:
+        nginx_port: 8080
+        nginx_env: prod
+
+    db:
+      hosts:
+        db-01:
+          ansible_host: 10.10.10.13
+          ansible_user: postgres
+
+    cluster:
+      children:
+        web:
+        db:
+

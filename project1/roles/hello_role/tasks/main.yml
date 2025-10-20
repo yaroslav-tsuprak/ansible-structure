@@ -1,0 +1,11 @@
+---
+- name: Render hello template via Jinja2
+  ansible.builtin.template:
+    src: templates/hello.txt.j2
+    dest: /home/netvirus/hello.txt
+    mode: '0644'
+    backup: true
+
+- name: Include copy task
+  ansible.builtin.include_tasks:
+    file: copy.yml
